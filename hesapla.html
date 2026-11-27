@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hesapla — Fişini Kes!</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .duzen { display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: start; }
+    .sonuc-alani { position: sticky; top: 20px; }
+    .bos-fis {
+      border: var(--cizgi); border-radius: var(--kose);
+      min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; color: var(--soluk);
+    }
+    .bos-fis img { width: 90px; margin-bottom: 12px; opacity: .8; }
+    .fis-eylemler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+    .puan-cubuk { height: 8px; border: 1.5px solid var(--murekkep); border-radius: 2px; margin-top: 6px; }
+    .puan-cubuk div { height: 100%; background: var(--murekkep); }
+    details.birimler { margin-top: 28px; }
+    details.birimler summary { cursor: pointer; font-family: var(--font-mono); font-size: .9rem; font-weight: 600; }
+    .birim-satir { display: grid; grid-template-columns: 1fr 120px 36px; gap: 8px; margin-bottom: 8px; }
+    .birim-satir button { background: none; border: 1.5px solid var(--murekkep); border-radius: var(--kose); cursor: pointer; font-family: var(--font-mono); }
+    .form-eylemler { display: flex; gap: 12px; flex-wrap: wrap; }
+    .duzenleniyor { background: var(--kagit-koyu); border-radius: var(--kose); padding: 8px 12px; font-family: var(--font-mono); font-size: .85rem; margin-bottom: 16px; }
+    @media (max-width: 900px) {
+      .duzen { grid-template-columns: 1fr; }
+      .sonuc-alani { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ust">
+    <div class="kap">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt=""><span>Fişini Kes<b>!</b></span></a>
+      <nav class="menu" aria-label="Ana menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hesapla.html" aria-current="page">Hesapla</a>
+        <a href="istek-listesi.html">İstek Listesi</a>
+        <a href="rehber.html">Rehber</a>
+        <button class="ses-dugme" type="button" aria-pressed="true">♪ ses: açık</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kap">
+    <section class="sayfa-basi">
+      <div class="etiket">SİPARİŞ FİŞİ · 02</div>
+      <h1>Hesapla</h1>
+      <p>Formu doldur, sağda fişin basılsın. Saatlik kazancını bir kere girmen yeter; tarayıcın hatırlar.</p>
+    </section>
+
+    <div class="duzen">
+      <form id="hesap-formu" novalidate>
+        <p id="duzenleme-bilgi" class="duzenleniyor" hidden></p>
+
+        <fieldset>
+          <legend>ÜRÜN</legend>
+          <div class="alan">
+            <label for="ad">Ne almak istiyorsun?</label>
+            <input type="text" id="ad" name="ad" placeholder="Kablosuz kulaklık" maxlength="60" required>
+            <div class="hata" id="ad-hata"></div>
+          </div>
+          <div class="iki-sutun">
+            <div class="alan">
+              <label for="fiyat">Fiyatı (₺)</label>
+              <input type="number" id="fiyat" name="fiyat" placeholder="3200" min="1" step="0.01" required>
+              <div class="hata" id="fiyat-hata"></div>
+            </div>
+            <div class="alan">
+              <label for="kategori">Kategori</label>
+              <select id="kategori" name="kategori">
+                <option value="elektronik">Elektronik</option>
+                <option value="giyim">Giyim</option>
+                <option value="hobi">Hobi</option>
+                <option value="ev">Ev</option>
+                <option value="deneyim">Deneyim</option>
+                <option value="diger">Diğer</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>KULLANIM</legend>
+          <div class="iki-sutun">
+            <div class="alan">
+              <label for="haftalik">Haftada kaç kez kullanırsın?</label>
+              <input type="number" id="haftalik" name="haftalik" placeholder="5" min="0.1" step="0.1" required>
+              <div class="ipucu">Ayda bir ise 0.25 yaz.</div>
+              <div class="hata" id="haftalik-hata"></div>
+            </div>
+            <div class="alan">
+              <label for="omur">Kaç yıl dayanır?</label>
+              <input type="number" id="omur" name="omur" placeholder="3" min="0.1" step="0.1" required>
+              <div class="ipucu">Tek seferlik bir deneyimse 0.1 yaz.</div>
+              <div class="hata" id="omur-hata"></div>
+            </div>
+          </div>
+          <div class="alan">
+            <label for="ihtiyac">Gerçekten ihtiyacın var mı? <span id="ihtiyac-deger" class="mono soluk"></span></label>
+            <input type="range" id="ihtiyac" name="ihtiyac" min="1" max="5" step="1" value="3">
+            <div class="aralik-etiketleri"><span>hiç yok</span><span>biraz</span><span>emin değilim</span><span>var</span><span>şart</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>SEN</legend>
+          <div class="alan">
+            <label for="ucret">Saatlik kazancın (₺, net)</label>
+            <input type="number" id="ucret" name="ucret" placeholder="200" min="1" step="0.01" required>
+            <div class="ipucu">Aylık net maaşın ÷ 180 yaklaşık saatlik kazancını verir. Öğrenciysen harçlığını kaç saatlik bir işle kazanacağını düşün.</div>
+            <div class="hata" id="ucret-hata"></div>
+          </div>
+          <div class="alan">
+            <label for="neden">Neden istiyorsun? Bir tarih ya da not gir. <span class="soluk">(isteğe bağlı)</span></label>
+            <textarea id="neden" name="neden" maxlength="200" placeholder="Eskisinin sol tarafı cızırdıyor"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="form-eylemler">
+          <button type="submit" class="btn ana">Fişi bas</button>
+          <button type="reset" class="btn">Temizle</button>
+        </div>
+
+        <details class="birimler">
+          <summary>"Bu parayla ne olurdu?" birimlerini düzenle</summary>
+          <p class="kucuk soluk" style="margin-top:12px">Fiyatlar çabuk değişiyor; varsayılanlar tahmini. Kendi bildiğin fiyatları yaz, tarayıcın hatırlasın.</p>
+          <div id="birim-listesi"></div>
+          <div class="form-eylemler">
+            <button type="button" class="btn kucuk-btn" id="birim-ekle">+ birim ekle</button>
+            <button type="button" class="btn kucuk-btn" id="birim-kaydet">Kaydet</button>
+            <button type="button" class="btn kucuk-btn" id="birim-sifirla">Varsayılana dön</button>
+          </div>
+        </details>
+      </form>
+
+      <aside class="sonuc-alani" aria-live="polite">
+        <div id="sonuc">
+          <div class="bos-fis">
+            <img src="img/kategori-diger.svg" alt="">
+            <p class="mono">Fişin burada basılacak.</p>
+            <p class="el-notu">önce soldaki formu doldur ↙</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <div>
+        <p><strong>Fişini Kes!</strong> — Tek kişilik bir projedir. HTML, CSS ve biraz da JavaScript içerir.</p>
+        <p>Sunucu yok, hesap yok, reklam yok. Verilerin sadece bu tarayıcıda.</p>
+        <p id="alt-sayac" class="mono kucuk"></p>
+      </div>
+      <div>
+        <p class="el-notu">v1.0 · geliştirme aşamasında</p>
+        <div class="barkod" aria-hidden="true">||| | || |||| | ||| || | |||</div>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="ses-yazici" src="media/yazici.wav" preload="auto"></audio>
+  <audio id="ses-kasa" src="media/kasa.wav" preload="auto"></audio>
+  <audio id="ses-kes" src="media/makas.wav" preload="auto"></audio>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/hesapla.js"></script>
+</body>
+</html>
