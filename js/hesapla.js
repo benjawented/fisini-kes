@@ -21,6 +21,8 @@ if (parametre) {
   if (urun) {
     urlId = duzenlenenId = urun.id;
     ["ad", "fiyat", "kategori", "haftalik", "omur", "ihtiyac", "neden"].forEach(k => { form[k].value = urun[k] ?? ""; });
+    form.tek.checked = !!urun.tekSeferlik;
+    if (urun.tekSeferlik) { form.haftalik.value = ""; form.omur.value = ""; }
     form.ucret.value = urun.ucret;
     ihtiyacGuncelle();
     const bilgi = document.getElementById("duzenleme-bilgi");
@@ -28,6 +30,17 @@ if (parametre) {
     bilgi.hidden = false;
   }
 }
+
+const kullanimAlanlari = document.getElementById("kullanim-alanlari");
+function tekGuncelle() {
+  kullanimAlanlari.hidden = form.tek.checked;
+  if (form.tek.checked) ["haftalik", "omur"].forEach(a => {
+    form[a].classList.remove("gecersiz");
+    document.getElementById(a + "-hata").textContent = "";
+  });
+}
+form.tek.addEventListener("change", tekGuncelle);
+tekGuncelle();
 
 const KURALLAR = {
   ad: v => v.trim().length >= 2 || "Ürüne en az iki harflik bir ad ver.",
@@ -51,7 +64,8 @@ Object.keys(KURALLAR).forEach(ad => form[ad].addEventListener("input", () => {
 
 form.addEventListener("submit", e => {
   e.preventDefault();
-  const hepsi = Object.keys(KURALLAR).map(alaniDogrula);
+  const tek = form.tek.checked;
+  const hepsi = Object.keys(KURALLAR).filter(a => !(tek && (a === "haftalik" || a === "omur"))).map(alaniDogrula);
   if (hepsi.includes(false)) {
     form.querySelector(".gecersiz").focus();
     return;
@@ -61,8 +75,9 @@ form.addEventListener("submit", e => {
     ad: form.ad.value.trim(),
     fiyat: Number(form.fiyat.value),
     kategori: form.kategori.value,
-    haftalik: Number(form.haftalik.value),
-    omur: Number(form.omur.value),
+    tekSeferlik: tek,
+    haftalik: tek ? 0 : Number(form.haftalik.value),
+    omur: tek ? 0 : Number(form.omur.value),
     ihtiyac: Number(form.ihtiyac.value),
     ucret: Number(form.ucret.value),
     neden: form.neden.value.trim(),
@@ -80,6 +95,7 @@ form.addEventListener("reset", () => {
   setTimeout(() => {
     form.ucret.value = ayarlariOku().ucret || "";
     ihtiyacGuncelle();
+    tekGuncelle();
     form.querySelectorAll(".gecersiz").forEach(el => el.classList.remove("gecersiz"));
     form.querySelectorAll(".hata").forEach(el => (el.textContent = ""));
   });
@@ -101,7 +117,9 @@ function fisiBas(f) {
       <hr>
       <div class="satir toplam"><span>${kacis(f.ad)}</span><span>${para(f.fiyat)}</span></div>
       <hr>
-      <div class="satir"><span>Toplam kullanım</span><span>${f.toplamKullanim.toLocaleString("tr-TR")} kez</span></div>
+      ${f.tekSeferlik
+        ? `<div class="satir"><span>Kullanım</span><span>TEK SEFERLİK</span></div>`
+        : `<div class="satir"><span>Toplam kullanım</span><span>${f.toplamKullanim.toLocaleString("tr-TR")} kez</span></div>`}
       <div class="satir"><span>Kullanım başı</span><span>${para(f.kullanimBasi)}</span></div>
       <div class="satir"><span>İş saati</span><span>${saatYazi(f.isSaati)}</span></div>
       <div class="satir soluk"><span>&nbsp;≈ iş günü</span><span>${sayi(f.isGunu)} gün</span></div>
@@ -139,6 +157,7 @@ function kaydet(durum) {
   const kayit = {
     id: duzenlenenId || "u" + Date.now(),
     ad: sonFis.ad, fiyat: sonFis.fiyat, kategori: sonFis.kategori,
+    tekSeferlik: sonFis.tekSeferlik,
     haftalik: sonFis.haftalik, omur: sonFis.omur, ihtiyac: sonFis.ihtiyac,
     ucret: sonFis.ucret, neden: sonFis.neden,
     kullanimBasi: sonFis.kullanimBasi, isSaati: sonFis.isSaati,

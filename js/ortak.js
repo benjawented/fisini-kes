@@ -67,8 +67,9 @@ function hesapla(girdi) {
   const haftalik = Math.max(Number(girdi.haftalik), 0.1);
   const omur = Math.max(Number(girdi.omur), 0.1);
   const ihtiyac = Number(girdi.ihtiyac);
+  const tekSeferlik = !!girdi.tekSeferlik;
 
-  const toplamKullanim = haftalik * 52 * omur;
+  const toplamKullanim = tekSeferlik ? 1 : haftalik * 52 * omur;
   const kullanimBasi = fiyat / toplamKullanim;
   const isSaati = fiyat / ucret;
   const kullanimBasiSaat = kullanimBasi / ucret;
@@ -77,12 +78,15 @@ function hesapla(girdi) {
   const yukPuani = logPuan(isSaati, 4, 160);
   const ihtiyacPuani = (ihtiyac - 1) * 25;
 
-  const puan = Math.round(0.45 * kullanimPuani + 0.35 * ihtiyacPuani + 0.2 * yukPuani);
+  const puan = tekSeferlik
+    ? Math.round(0.55 * ihtiyacPuani + 0.45 * yukPuani)
+    : Math.round(0.45 * kullanimPuani + 0.35 * ihtiyacPuani + 0.2 * yukPuani);
 
   let karar = puan >= 65 ? "al" : puan >= 40 ? "bekle" : "kes";
   if (ihtiyac === 1 && karar === "al") karar = "bekle";
 
   return {
+    tekSeferlik,
     toplamKullanim: Math.round(toplamKullanim),
     kullanimBasi,
     isSaati,

@@ -140,7 +140,7 @@ document.getElementById("ornek-ekle").addEventListener("click", () => {
     { ad: "Kablosuz kulaklık", fiyat: 3200, kategori: "elektronik", haftalik: 5, omur: 3, ihtiyac: 4, neden: "Eskisinin sol tarafı cızırdıyor", durum: "aldim" },
     { ad: "Mekanik klavye", fiyat: 4800, kategori: "elektronik", haftalik: 7, omur: 5, ihtiyac: 3, neden: "", durum: "dusunuyorum" },
     { ad: "Deri ceket", fiyat: 9500, kategori: "giyim", haftalik: 0.5, omur: 4, ihtiyac: 2, neden: "Vitrinde gördüm", durum: "kesildi" },
-    { ad: "Konser bileti", fiyat: 1800, kategori: "deneyim", haftalik: 1, omur: 0.02, ihtiyac: 4, neden: "Yıllardır bekliyordum", durum: "dusunuyorum" },
+    { ad: "Konser bileti", fiyat: 1800, kategori: "deneyim", tekSeferlik: true, haftalik: 0, omur: 0, ihtiyac: 4, neden: "Yıllardır bekliyordum", durum: "dusunuyorum" },
     { ad: "Ekmek makinesi", fiyat: 2600, kategori: "ev", haftalik: 0.25, omur: 3, ihtiyac: 1, neden: "", durum: "kesildi" },
   ];
   const liste = ornekler.map((o, k) => {
