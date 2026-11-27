@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 520" width="380" height="520" font-family="IBM Plex Mono, Courier New, monospace" font-size="15" fill="#1e1c18">
+<path d="M0 0H380V500 L0 510 L10 500 L20 510 L30 500 L40 510 L50 500 L60 510 L70 500 L80 510 L90 500 L100 510 L110 500 L120 510 L130 500 L140 510 L150 500 L160 510 L170 500 L180 510 L190 500 L200 510 L210 500 L220 510 L230 500 L240 510 L250 500 L260 510 L270 500 L280 510 L290 500 L300 510 L310 500 L320 510 L330 500 L340 510 L350 500 L360 510 L370 500 L380 510 L0 500Z" fill="#fffdf7" stroke="#e6dcc6"/>
+<text x="190" y="40" text-anchor="middle" font-weight="600" letter-spacing="4">FİŞİNİ KES!</text>
+<text x="190" y="62" text-anchor="middle" font-size="12" fill="#6e685c">DEĞER ANALİZ FİŞİ · NO 000001</text>
+<line x1="28" y1="74" x2="352" y2="74" stroke="#1e1c18" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="28" y="92">KABLOSUZ KULAKLIK</text><text x="352" y="92" text-anchor="end">3.200,00</text><line x1="28" y1="112" x2="352" y2="112" stroke="#1e1c18" stroke-width="1.5" stroke-dasharray="5 4"/><text x="28" y="134">TOPLAM KULLANIM</text><text x="352" y="134" text-anchor="end">780 KEZ</text><text x="28" y="162">KULLANIM BAŞI</text><text x="352" y="162" text-anchor="end">4,10 ₺</text><text x="28" y="190">İŞ SAATİ</text><text x="352" y="190" text-anchor="end">16 SA</text><text x="28" y="218">İHTİYAÇ</text><text x="352" y="218" text-anchor="end">4/5</text><line x1="28" y1="238" x2="352" y2="238" stroke="#1e1c18" stroke-width="1.5" stroke-dasharray="5 4"/><text x="28" y="260">DEĞER PUANI</text><text x="352" y="260" text-anchor="end">84/100</text>
+<rect x="28" y="274" width="324" height="10" fill="none" stroke="#1e1c18" stroke-width="1.5"/><rect x="28" y="274" width="272" height="10"/>
+<g transform="rotate(-7 190 338)"><rect x="140" y="310" width="100" height="50" rx="4" fill="none" stroke="#2f5d50" stroke-width="4"/>
+<text x="190" y="346" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="30" fill="#2f5d50">AL</text></g>
+<text x="190" y="400" text-anchor="middle" font-size="22" letter-spacing="-2">||| | || |||| | ||| || |</text>
+</svg>

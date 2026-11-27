@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehber — Fişini Kes!</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .rehber { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
+    .icindekiler { position: sticky; top: 20px; font-family: var(--font-mono); font-size: .88rem; }
+    .icindekiler ol { list-style: none; padding: 0; margin: 0; border-left: var(--cizgi); }
+    .icindekiler li a { display: block; padding: 6px 14px; text-decoration: none; }
+    .icindekiler li a:hover { color: var(--muhur); }
+    .bolum { margin-bottom: 64px; scroll-margin-top: 20px; }
+    .formul { font-family: var(--font-mono); background: var(--kagit-acik); border: 1.5px solid var(--murekkep); border-radius: var(--kose); padding: 16px 20px; line-height: 2; overflow-x: auto; }
+    .formul b { color: var(--muhur); font-weight: 600; }
+    .cerceve-kap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    iframe.ornek-cerceve { width: 100%; height: 560px; border: 1.5px solid var(--murekkep); border-radius: var(--kose); background: var(--kagit-koyu); }
+    .kategoriler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .kategoriler figure { margin: 0; text-align: center; border: 1.5px solid var(--murekkep); border-radius: var(--kose); padding: 18px 12px 12px; background: var(--kagit-acik); }
+    .kategoriler img { width: 64px; height: 64px; margin: 0 auto 8px; }
+    .kategoriler figcaption { font-weight: 600; }
+    .kategoriler figcaption span { display: block; font-weight: 400; font-size: .82rem; color: var(--soluk); }
+    .sesler { display: grid; gap: 12px; }
+    .ses-satir { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; border-bottom: 1px dashed var(--kagit-koyu); padding-bottom: 12px; }
+    .ses-satir audio { width: 100%; }
+    .gunluk li { margin-bottom: 6px; }
+    .gunluk .mono { color: var(--soluk); }
+    @media (max-width: 860px) {
+      .rehber, .cerceve-kap, .ses-satir { grid-template-columns: 1fr; }
+      .icindekiler { position: static; }
+      .kategoriler { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ust">
+    <div class="kap">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt=""><span>Fişini Kes<b>!</b></span></a>
+      <nav class="menu" aria-label="Ana menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hesapla.html">Hesapla</a>
+        <a href="istek-listesi.html">İstek Listesi</a>
+        <a href="rehber.html" aria-current="page">Rehber</a>
+        <button class="ses-dugme" type="button" aria-pressed="true">♪ ses: açık</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kap">
+    <section class="sayfa-basi">
+      <div class="etiket">KULLANIM KILAVUZU · 04</div>
+      <h1>Rehber</h1>
+      <p>Fişteki her sayı nereden geliyor, puan nasıl hesaplanıyor, kararlar neye göre veriliyor? Hepsi burada, gizli bir formül yok.</p>
+    </section>
+
+    <div class="rehber">
+      <nav class="icindekiler" aria-label="Bu sayfada">
+        <ol>
+          <li><a href="#hesap">01 · Hesap nasıl yapılıyor</a></li>
+          <li><a href="#terimler">02 · Terimler</a></li>
+          <li><a href="#kararlar">03 · Kararlar</a></li>
+          <li><a href="#ornek">04 · Örnek fiş</a></li>
+          <li><a href="#kategoriler">05 · Kategoriler</a></li>
+          <li><a href="#sesler">06 · Sitenin sesleri</a></li>
+          <li><a href="#gunluk">07 · Yapım günlüğü</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="bolum" id="hesap">
+          <h2>Hesap nasıl yapılıyor</h2>
+          <p>Üç basit hesap var. Hepsi tarayıcında, girdiğin sayılarla yapılıyor.</p>
+          <div class="formul">
+            <b>toplam kullanım</b> = haftalık kullanım × 52 × ömür (yıl)<br>
+            <b>kullanım başı</b> &nbsp;= fiyat ÷ toplam kullanım<br>
+            <b>iş saati</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= fiyat ÷ saatlik kazanç
+          </div>
+          <p style="margin-top:20px">Sonra üç alt puan çıkıyor ve ağırlıklı olarak toplanıyor:</p>
+          <div class="formul">
+            <b>değer puanı</b> = %45 kullanım puanı + %35 ihtiyaç puanı + %20 yük puanı
+          </div>
+          <p style="margin-top:20px"><strong>Kullanım puanı</strong>, her kullanımın sana kaç dakikalık işe mal olduğuna bakar. 3 dakika ve altı 100 puan, 1 saat ve üstü 0 puan alır. <strong>Yük puanı</strong>, toplam iş saatine bakar: 4 saat ve altı 100 puan, 160 saat (yaklaşık bir aylık iş) ve üstü 0 puan alır. İkisinde de aradaki değerler logaritmik ölçekle hesaplanır; yani 5 ile 10 saat arasındaki fark, 100 ile 105 saat arasındaki farktan daha çok önemsenir. <strong>İhtiyaç puanı</strong> doğrudan senin kaydırıcın: 1 = 0, 5 = 100.</p>
+        </section>
+
+        <section class="bolum" id="terimler">
+          <h2>Terimler</h2>
+          <div class="tablo-kap">
+            <table>
+              <caption>Fişte gördüğün satırlar ve anlamları.</caption>
+              <thead>
+                <tr><th scope="col">FİŞTEKİ SATIR</th><th scope="col">NE DEMEK</th><th scope="col">ÖRNEK</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">TOPLAM KULLANIM</td><td>Ürünü ömrü boyunca kaç kez kullanacağın.</td><td class="mono">5 × 52 × 3 = 780 kez</td></tr>
+                <tr><td class="mono">KULLANIM BAŞI</td><td>Her kullanımın sana maliyeti.</td><td class="mono">3.200 ₺ ÷ 780 ≈ 4,10 ₺</td></tr>
+                <tr><td class="mono">İŞ SAATİ</td><td>Bu parayı kazanmak için çalışman gereken süre.</td><td class="mono">3.200 ₺ ÷ 200 ₺ = 16 sa</td></tr>
+                <tr><td class="mono">İŞ GÜNÜ</td><td>İş saatinin 8 saatlik günlere bölünmüş hâli.</td><td class="mono">16 ÷ 8 = 2 gün</td></tr>
+                <tr><td class="mono">DEĞER PUANI</td><td>Üç alt puanın ağırlıklı ortalaması, 0–100.</td><td class="mono">84 / 100</td></tr>
+                <tr><td class="mono">BU PARAYLA</td><td>Aynı paranın gündelik şeylerdeki karşılığı. Birimleri Hesapla sayfasından değiştirebilirsin.</td><td class="mono">≈ 128 bardak çay</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bolum" id="kararlar">
+          <h2>Kararlar</h2>
+          <div class="tablo-kap">
+            <table>
+              <caption>Puan aralıkları ve mühürler.</caption>
+              <thead>
+                <tr><th scope="col">MÜHÜR</th><th scope="col" class="sayi">PUAN</th><th scope="col">ANLAMI</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="rozet al">AL</span></td><td class="sayi">65 – 100</td><td>Sık kullanılacak, ihtiyaç var, cebi yakmıyor. Gönlün rahat olsun.</td></tr>
+                <tr><td><span class="rozet bekle">BEKLE</span></td><td class="sayi">40 – 64</td><td>Kararsız bölge. Listeye eklersen 24 saat kilitlenir; ertesi gün hâlâ istiyorsan al.</td></tr>
+                <tr><td><span class="rozet kes">FİŞİNİ KES</span></td><td class="sayi">0 – 39</td><td>Az kullanılacak ya da gereğinden pahalı. Vazgeçmek de bir karar.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:16px" class="soluk">Bir kural daha: ihtiyaç kaydırıcısını "hiç yok"ta bıraktıysan, puan ne olursa olsun site sana "al" demez, en fazla "bekle" der.</p>
+        </section>
+
+        <section class="bolum" id="ornek">
+          <h2>Örnek fiş</h2>
+          <div class="cerceve-kap">
+            <div>
+              <p>Yandaki çerçevede ayrı bir sayfa olarak açılmış örnek bir fiş var. Hesapla sayfasında bastığın fiş de aynı düzende çıkıyor.</p>
+              <p>Fişi kâğıda dökmek istersen Hesapla sayfasındaki <span class="mono">Yazdır</span> düğmesi sadece fişi yazdırır; menü, alt bilgi ve butonlar çıktıda görünmez.</p>
+              <p class="el-notu kayik">bu çerçeve ayrı bir HTML dosyası →</p>
+            </div>
+            <iframe class="ornek-cerceve" src="ornek-fis.html" title="Örnek değer analiz fişi" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="bolum" id="kategoriler">
+          <h2>Kategoriler</h2>
+          <p>Kategori puanı etkilemez; sadece listede ürünlerini ayırt etmeni kolaylaştırır.</p>
+          <div class="kategoriler">
+            <figure><img src="img/kategori-elektronik.svg" alt=""><figcaption>Elektronik<span>telefon, kulaklık, klavye</span></figcaption></figure>
+            <figure><img src="img/kategori-giyim.svg" alt=""><figcaption>Giyim<span>ceket, ayakkabı, çanta</span></figcaption></figure>
+            <figure><img src="img/kategori-hobi.svg" alt=""><figcaption>Hobi<span>gitar teli, boya, oyun</span></figcaption></figure>
+            <figure><img src="img/kategori-ev.svg" alt=""><figcaption>Ev<span>mutfak aleti, lamba, bitki</span></figcaption></figure>
+            <figure><img src="img/kategori-deneyim.svg" alt=""><figcaption>Deneyim<span>konser, yolculuk, kurs</span></figcaption></figure>
+            <figure><img src="img/kategori-diger.svg" alt=""><figcaption>Diğer<span>hiçbirine uymayanlar</span></figcaption></figure>
+          </div>
+        </section>
+
+        <section class="bolum" id="sesler">
+          <h2>Sitenin sesleri</h2>
+          <p>Üç kısa ses var, hepsi sentezlenerek bu site için üretildi. Rahatsız ederse üst menüdeki <span class="mono">♪ ses</span> düğmesinden kapatabilirsin.</p>
+          <div class="sesler">
+            <div class="ses-satir"><span class="mono">yazici.wav<br><span class="soluk kucuk">fiş basılırken</span></span><audio controls src="media/yazici.wav"></audio></div>
+            <div class="ses-satir"><span class="mono">kasa.wav<br><span class="soluk kucuk">listeye eklenince</span></span><audio controls src="media/kasa.wav"></audio></div>
+            <div class="ses-satir"><span class="mono">makas.wav<br><span class="soluk kucuk">fişi kesilince</span></span><audio controls src="media/makas.wav"></audio></div>
+          </div>
+        </section>
+
+        <section class="bolum" id="gunluk">
+          <h2>Yapım günlüğü</h2>
+          <p>Ne değiştiyse buraya yazıyorum. Geri bildirim için <a href="https://www.instagram.com/xerces07/" target="_blank" rel="noopener">@xerces07</a> isimli Instagram hesabıma yazabilirsiniz. Teşekkürler!</p>
+          <ul class="gunluk">
+            <li><span class="mono">23.11.2026</span> — Değer Mi? v1.0: Site artık temel işlevini yerine getirebiliyor.</li>
+            <li><span class="mono">24.11.2026</span> — Ana sayfa ekranına bir loop videosu eklendi.</li>
+            <li><span class="mono">26.11.2026</span> — Çeşitli ses efektleri eklendi.</li>
+            <li><span class="mono">27.11.2026</span> — İsim "Değer Mi?" iken "Fişini Kes!" olarak değiştirildi. Arayüzde bununla ilgili bazı değişiklikler yapıldı.</li>
+            <li><span class="mono">sırada</span> — Belki karanlık mod?</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <div>
+        <p><strong>Fişini Kes!</strong> — Tek kişilik bir projedir. HTML, CSS ve biraz da JavaScript içerir.</p>
+        <p>Sunucu yok, hesap yok, reklam yok. Verilerin sadece bu tarayıcıda.</p>
+        <p id="alt-sayac" class="mono kucuk"></p>
+      </div>
+      <div>
+        <p class="el-notu">v1.0 · geliştirme aşamasında</p>
+        <div class="barkod" aria-hidden="true">||| | || |||| | ||| || | |||</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+</body>
+</html>

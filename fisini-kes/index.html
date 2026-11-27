@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fişini Kes! — Almadan önce bir fiş kes</title>
+  <meta name="description" content="Bir şeyi satın almadan önce kullanım başı maliyetini ve sana kaç saatlik işe mal olduğunu hesaplayan küçük bir araç.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .kahraman { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 56px 0 40px; }
+    .kahraman p.giris { font-size: 1.2rem; color: var(--soluk); max-width: 500px; }
+    .kahraman .eylemler { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .video-kap { border: 1.5px solid var(--murekkep); border-radius: var(--kose); overflow: hidden; background: var(--murekkep); }
+    .video-kap figcaption { background: var(--kagit-acik); border-top: 1.5px solid var(--murekkep); padding: 8px 12px; font-family: var(--font-mono); font-size: .78rem; color: var(--soluk); }
+    .adimlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
+    .adim .no { font-family: var(--font-mono); font-size: .85rem; color: var(--muhur); font-weight: 600; }
+    .adim p { margin: 0; color: var(--soluk); }
+    .ornek { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 72px; }
+    .not-kart { margin-top: 72px; display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; }
+    .not-kart img { width: 120px; }
+    @media (max-width: 760px) {
+      .kahraman, .ornek, .adimlar, .not-kart { grid-template-columns: 1fr; }
+      .kahraman { gap: 28px; padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ust">
+    <div class="kap">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt=""><span>Fişini Kes<b>!</b></span></a>
+      <nav class="menu" aria-label="Ana menü">
+        <a href="index.html" aria-current="page">Ana Sayfa</a>
+        <a href="hesapla.html">Hesapla</a>
+        <a href="istek-listesi.html">İstek Listesi</a>
+        <a href="rehber.html">Rehber</a>
+        <button class="ses-dugme" type="button" aria-pressed="true">♪ ses: açık</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kap">
+
+    <section class="kahraman">
+      <div>
+        <h1>Satın almadan önce,<br>fişini kes!</h1>
+        <p class="giris">Sepetteki şey sana gerçekte kaça mal oluyor? Kullanım başına maliyetini ve kaç saatlik çalışmana denk geldiğini hesapla, sonra kararını ver: al, bekle ya da fişini kes.</p>
+        <div class="eylemler">
+          <a class="btn ana" href="hesapla.html">Hesaplamaya başla →</a>
+          <a class="btn" href="rehber.html">Nasıl hesaplıyor?</a>
+        </div>
+      </div>
+
+      <figure class="video-kap" style="margin:0">
+        <video src="media/fis-video.mp4" poster="img/fis-poster.png" autoplay muted loop playsinline controls width="640" height="480">
+          Tarayıcın video etiketini desteklemiyor.
+        </video>
+        <figcaption>fis-video.mp4 · bir fiş, yazıcıdan çıkarken</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="nasil">
+      <h2 id="nasil">Üç adımda</h2>
+      <div class="adimlar">
+        <div class="adim kart">
+          <div class="no">01 —</div>
+          <h3>Ürünü gir</h3>
+          <p>Ürünün fiyatını, ne sıklıkla kullanacağını ve kaç yıl dayanacağını gir.</p>
+        </div>
+        <div class="adim kart">
+          <div class="no">02 —</div>
+          <h3>Fişi oku</h3>
+          <p>Kullanım başı maliyet, iş saati karşılığı ve "bu parayla ne olurdu?" listesi.</p>
+        </div>
+        <div class="adim kart">
+          <div class="no">03 —</div>
+          <h3>Karar ver</h3>
+          <p>İstek listene ekle, 24 saat bekle ya da fişini kes ve cebinde kalanı izle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ornek">
+      <div>
+        <h2>Bir örnek</h2>
+        <p>3.200 ₺'lik bir kulaklık, haftada 5 gün, 3 yıl kullanılırsa her kullanımda yaklaşık 4 ₺ tutar. Saatte 200 ₺ kazanan biri için bu 16 saatlik iş demek.</p>
+        <p>Pahalı görünen şey bazen ucuzdur, ucuz görünen şey bazen değil. Bu site sadece bu farkı görünür kılıyor.</p>
+        <p class="el-notu kayik">fiş tam olarak böyle çıkıyor →</p>
+      </div>
+      <img src="img/ornek-fis.svg" alt="Kulaklık için kesilmiş örnek fiş: kullanım başı 4,10 ₺, 16 iş saati, karar AL" width="380" height="520" style="margin: 0 auto;">
+    </section>
+
+    <section class="not-kart kart" aria-labelledby="yapimci">
+      <img src="img/el-cizim.svg" alt="Fiş tutan bir el çizimi">
+      <div>
+        <h2 id="yapimci">Yapımcının notu</h2>
+        <p>Merhaba, ben Alp. Bu siteyi tek başıma, bir cuma akşamı, sepetimde üç gündür bekleyen bir şey yüzünden yaptım. Hesabı yapınca almaktan vazgeçtim.</p>
+        <p>Burada hesap açmak, giriş yapmak ya da reklam yok. Girdiğin her şey sadece senin tarayıcında saklanıyor. Kimse görmüyor, ben de görmüyorum.</p>
+        <p class="el-notu">— A.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <div>
+        <p><strong>Fişini Kes!</strong> — Tek kişilik bir projedir. HTML, CSS ve biraz da JavaScript içerir.</p>
+        <p>Sunucu yok, hesap yok, reklam yok. Verilerin sadece bu tarayıcıda.</p>
+        <p id="alt-sayac" class="mono kucuk"></p>
+      </div>
+      <div>
+        <p class="el-notu">v1.0 · geliştirme aşamasında</p>
+        <div class="barkod" aria-hidden="true">||| | || |||| | ||| || | |||</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+</body>
+</html>
